@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="CV interactif de Abdedaime Mouaj - Développeur Full Stack - Stage Septembre 2026">
+    <meta name="keywords" content="CV, Développeur, Full Stack, Portfolio, Maroc">
+    <meta name="author" content="Abdedaime Mouaj">
+    <title>Abdedaime Mouaj | Full Stack Developer - CV Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Style personnalisé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle">
+        <button id="darkModeBtn" class="dark-mode-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header avec effet parallaxe -->
+    <header class="text-white text-center py-5 parallax-header">
+        <div class="container">
+            <div class="animate__animated animate__fadeInDown">
+                <div class="profile-header-img mb-4">
+                    <img src="profile.jpg" 
+                         alt="Abdedaime Mouaj" 
+                         class="rounded-circle border border-4 border-white shadow-lg" 
+                         width="150" height="150"
+                         onerror="this.src='https://ui-avatars.com/api/?background=667eea&color=fff&size=150&bold=true&name=Abdedaime+Mouaj&length=2&fontsize=70'">
+                </div>
+                <h1 class="display-4 fw-bold glitch-text" data-text="Abdedaime Mouaj">
+                    <i class="fas fa-code me-3"></i>
+                    
+                </h1>
+                <p class="lead fs-3 typing-text">
+                    <span id="typed-text"></span><span class="cursor">|</span>
+                </p>
+                <div class="social-links-header mt-4">
+                    <a href="https://github.com/abdo-mouaj" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/abdomouaj" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://twitter.com/abdo_mowaj" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com/abdo_mowaj" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:abdomouaj189@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+                <div class="availability-badge-header mt-3">
+                    <span class="badge bg-success animate__animated animate__pulse animate__infinite">
+                        <i class="fas fa-calendar-check me-1"></i> Disponible pour Stage - Septembre 2026
+                    </span>
+                </div>
+                <a href="#contact" class="btn btn-light btn-lg mt-4 scroll-link">
+                    <i class="fas fa-download me-2"></i>
+                    Télécharger CV
+                    <i class="fas fa-arrow-down ms-2"></i>
+                </a>
+            </div>
+        </div>
+        <div class="wave-bottom">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Navigation Sticky -->
+    <nav class="sticky-nav" id="stickyNav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#profile" class="nav-link-item active">Profil</a></li>
+                <li><a href="#objective" class="nav-link-item">Objectif</a></li>
+                <li><a href="#skills" class="nav-link-item">Compétences</a></li>
+                <li><a href="#education" class="nav-link-item">Formation</a></li>
+                <li><a href="#activities" class="nav-link-item">Activités</a></li>
+                <li><a href="#projects" class="nav-link-item">Projets</a></li>
+                <li><a href="#contact" class="nav-link-item">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="profile-card card mb-4 shadow-lg border-0" data-aos="fade-up">
+                <div class="row g-0">
+                    <div class="col-md-4 text-center p-4">
+                        <div class="profile-img-container">
+                            <img src="profile.jpg" 
+                                 alt="Abdedaime Mouaj" 
+                                 class="profile-img img-fluid rounded-circle shadow-lg"
+                                 id="profileImg"
+                                 onerror="this.src='https://ui-avatars.com/api/?background=667eea&color=fff&size=200&bold=true&name=Abdedaime+Mouaj&length=2&fontsize=90'">
+                            <div class="profile-overlay" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <input type="file" id="fileInput" style="display: none" accept="image/*">
+                        </div>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Full Stack Developer</span>
+                            <span class="badge bg-secondary">Junior</span>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body p-4">
+                            <h2 class="card-title fw-bold mb-3">
+                                <i class="fas fa-user-circle text-primary me-2"></i>
+                                Abdedaime Mouaj
+                                <button class="btn btn-sm btn-outline-secondary ms-3" id="editNameBtn">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                            </h2>
+                            <div class="stats-grid mb-3">
+                                <div class="stat-item">
+                                    <div class="stat-number" data-count="19">0</div>
+                                    <div class="stat-label">Âge</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" data-count="5">0</div>
+                                    <div class="stat-label">Projets</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" data-count="2">0</div>
+                                    <div class="stat-label">Années Exp</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number" data-count="15">0</div>
+                                    <div class="stat-label">Certificats</div>
+                                </div>
+                            </div>
+                            <div class="info-item mb-2">
+                                <i class="fas fa-birthday-cake text-primary me-2"></i>
+                                <strong>Âge:</strong> <span id="userAge">19</span> ans (07/02/2006)
+                            </div>
+                            <div class="info-item mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Localisation:</strong> Agafay, Marrakech, Maroc
+                                <button class="btn btn-sm btn-link" id="showMapBtn"><i class="fas fa-map"></i> Voir la carte</button>
+                            </div>
+                            
+                            <!-- Map Modal -->
+                            <div id="mapModal" class="modal">
+                                <div class="modal-content">
+                                    <span class="close-modal">&times;</span>
+                                    <h3>Localisation</h3>
+                                    <div id="map"></div>
+                                    <p>Agafay, Marrakech, Maroc</p>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-outline-primary mb-3" id="toggleContactBtn">
+                                <i class="fas fa-eye-slash me-2"></i>
+                                Masquer les coordonnées
+                            </button>
+                            
+                            <div class="contact-info mt-3" id="contactInfo">
+                                <div class="info-item mb-2">
+                                    <i class="fas fa-phone-alt text-success me-2"></i>
+                                    <strong>Téléphone:</strong> <span id="userPhone">06 09 02 35 66</span>
+                                    <button class="btn btn-sm btn-outline-success ms-2 copy-btn" data-copy="06 09 02 35 66"><i class="fas fa-copy"></i></button>
+                                </div>
+                                <div class="info-item mb-2">
+                                    <i class="fas fa-envelope text-danger me-2"></i>
+                                    <strong>Email:</strong> <span id="userEmail">abdomouaj189@gmail.com</span>
+                                    <button class="btn btn-sm btn-outline-danger ms-2 copy-btn" data-copy="abdomouaj189@gmail.com"><i class="fas fa-copy"></i></button>
+                                </div>
+                                <div class="info-item mb-2">
+                                    <i class="fab fa-instagram text-pink me-2"></i>
+                                    <strong>Instagram:</strong> 
+                                    <a href="https://instagram.com/abdo_mowaj" target="_blank" id="userInsta">@abdo_mowaj</a>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fab fa-github text-dark me-2"></i>
+                                    <strong>Portfolio/GitHub:</strong> 
+                                    <a href="https://github.com/abdo-mouaj" target="_blank" class="portfolio-link" id="userGithub">github.com/abdo-mouaj</a>
+                                </div>
+                                <div class="qr-code mt-3 text-center">
+                                    <canvas id="qrCanvas" width="100" height="100"></canvas>
+                                    <p class="small">Scannez pour voir mon CV</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objective Section with Countdown -->
+        <section id="objective" class="section">
+            <div class="objective-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-bullseye text-success me-2"></i>
+                        Objectif Stage
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p><strong>Type:</strong> Stage Développeur Full Stack</p>
+                            <p><strong>Disponibilité:</strong> Septembre 2026</p>
+                            <div class="countdown-container mt-3">
+                                <h5><i class="fas fa-hourglass-half me-2"></i>Temps restant avant le stage:</h5>
+                                <div class="countdown-timer" id="countdownTimer">
+                                    <div class="countdown-box"><span id="days">0</span><small>Jours</small></div>
+                                    <div class="countdown-box"><span id="hours">0</span><small>Heures</small></div>
+                                    <div class="countdown-box"><span id="minutes">0</span><small>Minutes</small></div>
+                                    <div class="countdown-box"><span id="seconds">0</span><small>Secondes</small></div>
+                                </div>
+                            </div>
+                            <p class="mt-3"><strong>Compétences requises pour le stage:</strong></p>
+                            <div class="skills-tags" id="skillsTags">
+                                <span class="badge bg-success me-2 mb-2"><i class="fas fa-code me-1"></i>HTML</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fas fa-code me-1"></i>CSS</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fab fa-js me-1"></i>JS</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fab fa-php me-1"></i>PHP</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fab fa-python me-1"></i>Python</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fab fa-java me-1"></i>Java</span>
+                                <span class="badge bg-success me-2 mb-2"><i class="fas fa-database me-1"></i>MySQL</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="availability-chart">
+                                <canvas id="availabilityChart" width="150" height="150"></canvas>
+                                <p class="mt-2">Taux de préparation: <strong id="preparationRate">0%</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-2">
+                        <i class="fab fa-github me-2"></i>
+                        <strong>Expérience:</strong> Projets réels sur GitHub
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="skills-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-code text-primary me-2"></i>
+                        Compétences Techniques
+                        <button class="btn btn-sm btn-outline-primary ms-3" id="exportSkillsBtn">
+                            <i class="fas fa-download"></i> Exporter
+                        </button>
+                    </h3>
+                    
+                    <div class="skills-summary mb-4">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="summary-card">
+                                    <div class="summary-number" id="avgSkillLevel">0</div>
+                                    <div class="summary-label">Niveau Moyen</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="summary-card">
+                                    <div class="summary-number" id="totalSkills">0</div>
+                                    <div class="summary-label">Compétences</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="summary-card">
+                                    <div class="summary-number" id="expertSkills">0</div>
+                                    <div class="summary-label">Avancées</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav nav-tabs mt-3">
+                        <li class="nav-item">
+                            <button class="nav-link active" id="techTabBtn">
+                                <i class="fas fa-laptop-code me-2"></i>
+                                Techniques
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="langTabBtn">
+                                <i class="fas fa-language me-2"></i>
+                                Langues
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="softTabBtn">
+                                <i class="fas fa-users me-2"></i>
+                                Soft Skills
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mt-4">
+                        <div id="techSkills">
+                            <!-- Dynamic skills will be loaded by JS -->
+                        </div>
+                        <div id="langSkills" style="display: none;">
+                            <!-- Dynamic languages will be loaded by JS -->
+                        </div>
+                        <div id="softSkills" style="display: none;">
+                            <!-- Dynamic soft skills will be loaded by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="skills-radar mt-4">
+                        <canvas id="skillsRadarChart" width="300" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section with Timeline -->
+        <section id="education" class="section">
+            <div class="education-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-university text-info me-2"></i>
+                        Formation & Certifications
+                    </h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="timeline-content">
+                                <h5>OFPPT Marrakech</h5>
+                                <p class="degree"><strong>Technicien Supérieur Développement Informatique</strong></p>
+                                <p class="period"><i class="far fa-calendar-alt me-2"></i>2023 → 2026</p>
+                                <div class="progress mt-2">
+                                    <div class="progress-bar" style="width: 75%">75% complété</div>
+                                </div>
+                                <p class="availability-badge mt-2"><i class="fas fa-calendar-check me-2"></i>Disponible pour stage: Septembre 2026</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon"><i class="fas fa-school"></i></div>
+                            <div class="timeline-content">
+                                <h5>Lycée</h5>
+                                <p class="degree"><strong>Baccalauréat Sciences Physiques</strong></p>
+                                <p class="period"><i class="far fa-calendar-alt me-2"></i>Juin 2023</p>
+                                <p class="mention-badge"><i class="fas fa-trophy me-2"></i>Mention Assez Bien</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="certifications mt-4">
+                        <h5><i class="fas fa-certificate me-2"></i>Certifications</h5>
+                        <div class="row" id="certificationsList">
+                            <!-- Certifications will be added by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Carousel) -->
+        <section id="projects" class="section">
+            <div class="projects-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-project-diagram text-primary me-2"></i>
+                        Mes Projets
+                    </h3>
+                    <div class="swiper project-swiper">
+                        <div class="swiper-wrapper" id="projectsWrapper">
+                            <!-- Projects will be added by JS -->
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="section">
+            <div class="activities-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-heart text-warning me-2"></i>
+                        Activités & Centres d'intérêt
+                    </h3>
+                    <div class="sports-section">
+                        <strong><i class="fas fa-futbol me-2"></i>Sports pratiqués:</strong>
+                        <div class="sports-grid mt-3" id="sportsGrid">
+                            <!-- Sports will be added by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="interests mt-4">
+                        <h5><i class="fas fa-heart me-2 text-danger"></i>Centres d'intérêt</h5>
+                        <div class="interests-grid" id="interestsGrid">
+                            <!-- Interests will be added by JS -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-info btn-sm mt-4" id="showMoreBtn">
+                        <i class="fas fa-chevron-down me-2"></i>
+                        Plus d'informations
+                    </button>
+                    <div class="additional-info mt-4" id="additionalInfo" style="display: none;">
+                        <div class="availability alert alert-success">
+                            <i class="fas fa-calendar-check me-2"></i>
+                            📅 Disponible pour un stage à partir de <strong>Septembre 2026</strong>
+                        </div>
+                        <div class="background-info mt-3">
+                            <i class="fas fa-flask me-2"></i>
+                            <strong>🎓 Background académique:</strong> Baccalauréat Sciences Physiques (2025)
+                        </div>
+                        <div class="qualities mt-2">
+                            <i class="fas fa-star me-2 text-warning"></i>
+                            <strong>💪 Qualités:</strong> Autonome, rigoureux, passionné par le développement web, excellent en résolution de problèmes, travail d'équipe, adaptabilité
+                        </div>
+                        <div class="languages-learned mt-2">
+                            <i class="fas fa-code me-2 text-info"></i>
+                            <strong>📚 En apprentissage:</strong> TypeScript, Next.js, Laravel, Django, Docker
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="contact-card card mb-4 shadow-sm border-0" data-aos="fade-up" data-aos-delay="450">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        Me Contacter
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Nom complet</label>
+                                    <input type="text" class="form-control" id="contactName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="contactEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Sujet</label>
+                                    <input type="text" class="form-control" id="contactSubject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Envoyer
+                                </button>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="contact-info-card">
+                                <h5><i class="fas fa-phone-alt me-2"></i>Contact direct</h5>
+                                <p><strong>Téléphone:</strong> 06 09 02 35 66</p>
+                                <p><strong>Email:</strong> abdomouaj189@gmail.com</p>
+                                <p><strong>Disponibilité:</strong> Lundi - Vendredi, 9h - 18h</p>
+                                <hr>
+                                <h5><i class="fab fa-github me-2"></i>Suivez-moi</h5>
+                                <div class="social-links">
+                                    <a href="https://github.com/abdo-mouaj" target="_blank" class="btn btn-dark btn-sm me-2"><i class="fab fa-github"></i> GitHub</a>
+                                    <a href="https://linkedin.com/in/abdomouaj" target="_blank" class="btn btn-info btn-sm me-2"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                    <a href="https://twitter.com/abdo_mowaj" target="_blank" class="btn btn-primary btn-sm"><i class="fab fa-twitter"></i> Twitter</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Abdedaime Mouaj - Full Stack Developer</p>
+                <div class="footer-links">
+                    <a href="#profile" class="scroll-link">Profil</a>
+                    <a href="#skills" class="scroll-link">Compétences</a>
+                    <a href="#projects" class="scroll-link">Projets</a>
+                    <a href="#contact" class="scroll-link">Contact</a>
+                </div>
+                <div class="footer-stats">
+                    <span><i class="fas fa-code"></i> 5000+ lignes de code</span>
+                    <span><i class="fas fa-coffee"></i> 200+ cafés</span>
+                    <span><i class="fas fa-clock"></i> 1000+ heures de développement</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs2-fix/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100, easing: 'ease-in-out' });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
